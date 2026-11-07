@@ -487,6 +487,12 @@ export default {
       <p class="footer-copy">© 2026 Pajara Studio. All rights reserved.</p>
     </footer>
   </main>
+
+  <!-- PAJARA CUSTOMER CARE -->
+  <script
+    src="https://pajara-connect-widget.pages.dev/pajara-connect.js"
+    defer
+  ></script>
 </body>
 </html>`;
 
