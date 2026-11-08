@@ -1,44 +1,45 @@
+
 const links = [
   {
     icon: "globe",
     title: "Pajara Website",
-    description: "Website resmi Pajara Studio",
+    description: "Jelajahi layanan dan portofolio resmi kami",
     url: "https://pajara-website.pajarastd.workers.dev"
   },
   {
     icon: "shopping-bag",
     title: "Customer Website",
-    description: "Pesan dan kelola desain kamu",
+    description: "Pesan dan pantau perjalanan desain kamu",
     url: "https://pajara-customer.pajarastd.workers.dev/"
   },
   {
     icon: "newspaper",
     title: "Pajara News",
-    description: "Informasi dan edukasi desain",
+    description: "Informasi, inspirasi, dan edukasi desain",
     url: "https://pajara-news.pajarastd.workers.dev"
   },
   {
     icon: "message-circle",
-    title: "Konsultasi & Tanya Seputar Pemesanan",
-    description: "Konsultasi langsung melalui WhatsApp",
+    title: "Konfirmasi Pesanan & Pembayaran",
+    description: "Konfirmasi melalui WhatsApp",
     url: "https://wa.me/message/TBAFLG4D554PC1"
   },
   {
     icon: "instagram",
     title: "Instagram",
-    description: "Ikuti karya Pajara Studio",
+    description: "Ikuti karya dan perjalanan Pajara Studio",
     url: "https://instagram.com/pajarastudio.id?dlrf=eDJ5cXBrdDJ2OHc4"
   },
   {
     icon: "camera",
     title: "Instagram Backup",
-    description: "Akun Instagram cadangan",
+    description: "Akun Instagram cadangan Pajara Studio",
     url: "https://instagram.com/pajarastudio.co?rpxt=NmxiYWRqZmh5eGFy"
   },
   {
     icon: "tiktok",
     title: "TikTok",
-    description: "Konten kreatif Pajara Studio",
+    description: "Temukan konten kreatif Pajara Studio",
     url: "https://www.tiktok.com/@pajarastudio.id?_r=1&_t=ZS-9AXWd2nMkxo"
   }
 ];
@@ -86,7 +87,7 @@ const escapeHTML = (value) =>
 
 function iconSVG(name) {
   return `
-    <svg viewBox="0 0 24 24" width="23" height="23"
+    <svg viewBox="0 0 24 24" width="22" height="22"
       fill="none" stroke="currentColor" stroke-width="1.65"
       stroke-linecap="round" stroke-linejoin="round"
       aria-hidden="true">
@@ -109,7 +110,7 @@ export default {
           <small>${escapeHTML(link.description)}</small>
         </span>
         <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="19" height="19"
+          <svg viewBox="0 0 24 24" width="18" height="18"
             fill="none" stroke="currentColor" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 17 17 7M7 7h10v10"/>
@@ -123,8 +124,9 @@ export default {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f0e7">
-  <meta name="description" content="Temukan semua tautan resmi Pajara Studio dalam satu tempat.">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="Temukan seluruh tautan resmi Pajara Studio. Website, layanan, customer care, informasi, dan media sosial.">
+  <meta name="color-scheme" content="light">
   <title>Pajara Links — Pajara Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,24 +137,33 @@ export default {
     :root {
       --green: #2f6b45;
       --dark: #214d32;
+      --deep: #183b27;
       --brown: #8a6a4a;
-      --cream: #f4f0e7;
-      --line: #e3ddcf;
+      --cream: #f7f4ee;
+      --paper: #fffefa;
+      --line: #e8e3d9;
       --muted: #77776f;
+      --shadow: 0 12px 35px rgba(33,77,50,.055);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      margin: 0;
       color: var(--dark);
       font-family: "DM Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
       background:
-        radial-gradient(ellipse at 5% 8%, #dbe8d8 0, transparent 32%),
-        radial-gradient(ellipse at 100% 48%, #eadfce 0, transparent 35%),
-        radial-gradient(ellipse at 45% 100%, #e0e9dc 0, transparent 38%),
+        radial-gradient(ellipse at 0% 5%, rgba(47,107,69,.12), transparent 33%),
+        radial-gradient(ellipse at 100% 48%, rgba(138,106,74,.10), transparent 34%),
+        radial-gradient(ellipse at 50% 100%, rgba(47,107,69,.08), transparent 38%),
         var(--cream);
       background-attachment: fixed;
     }
@@ -162,117 +173,125 @@ export default {
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background-image: radial-gradient(#214d320d .7px, transparent .7px);
+      background-image: radial-gradient(rgba(33,77,50,.045) .65px, transparent .65px);
       background-size: 8px 8px;
       content: "";
     }
 
-    a { -webkit-tap-highlight-color: transparent; }
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
 
     .page {
-      width: min(100% - 36px, 470px);
+      width: min(100% - 38px, 480px);
       margin: 0 auto;
-      padding: 46px 0 30px;
+      padding: 54px 0 34px;
     }
+
+    /* PROFILE */
 
     .profile {
       position: relative;
-      margin-bottom: 34px;
-      padding: 30px 20px 27px;
+      margin-bottom: 39px;
+      padding: 37px 25px 32px;
       overflow: hidden;
-      border: 1px solid #ffffffb5;
-      border-radius: 30px;
-      background: linear-gradient(145deg, #ffffffb8, #f9f6ef8c);
-      box-shadow: 0 18px 55px #214d320a;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 3px 28px 3px 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(255,254,250,.68));
+      box-shadow: var(--shadow);
       text-align: center;
-      animation: appear .6s ease both;
+      animation: reveal .65s ease both;
     }
 
     .profile::before,
     .profile::after {
       position: absolute;
-      width: 125px;
-      height: 125px;
-      border: 1px solid #2f6b4512;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(47,107,69,.09);
       border-radius: 50%;
-      content: "";
       pointer-events: none;
+      content: "";
     }
 
     .profile::before {
-      top: -74px;
-      left: -55px;
-      box-shadow: 0 0 0 15px #2f6b4505, 0 0 0 30px #2f6b4504;
+      top: -95px;
+      left: -76px;
+      box-shadow: 0 0 0 15px rgba(47,107,69,.025), 0 0 0 30px rgba(47,107,69,.02);
     }
 
     .profile::after {
-      right: -68px;
-      bottom: -90px;
-      box-shadow: 0 0 0 15px #2f6b4505, 0 0 0 30px #2f6b4504;
+      right: -92px;
+      bottom: -105px;
+      box-shadow: 0 0 0 15px rgba(47,107,69,.025), 0 0 0 30px rgba(47,107,69,.02);
     }
 
     .brand-mark {
       position: relative;
+      z-index: 1;
       display: grid;
       width: 88px;
       height: 88px;
       place-items: center;
-      margin: 0 auto 19px;
+      margin: 0 auto 22px;
       padding: 7px;
       overflow: hidden;
-      border: 1px solid #ffffff;
-      border-radius: 25px;
-      background: #fff;
-      box-shadow: 0 10px 28px #214d3218;
+      border: 1px solid white;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 9px 27px rgba(33,77,50,.13);
     }
 
     .brand-mark img {
       display: block;
       width: 100%;
       height: 100%;
+      border-radius: 15px;
       object-fit: contain;
-      border-radius: 17px;
     }
 
     .eyebrow {
-      margin: 0 0 9px;
+      margin: 0 0 11px;
       color: var(--brown);
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 2.8px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
+      color: var(--dark);
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(34px, 9vw, 42px);
+      font-size: clamp(36px, 9vw, 43px);
       font-weight: 600;
       line-height: 1.15;
-      letter-spacing: -1.1px;
+      letter-spacing: -1.3px;
     }
 
     .tagline {
-      margin: 12px 0 17px;
+      margin: 13px 0 18px;
       color: var(--green);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
     }
 
     .intro {
-      max-width: 310px;
+      max-width: 325px;
       margin: 0 auto;
-      color: #707168;
+      color: #73736b;
       font-size: 12px;
       line-height: 1.9;
     }
 
+    /* LINKS */
+
     .section-heading {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 0 3px 15px;
+      gap: 13px;
+      margin: 0 3px 17px;
     }
 
     .section-heading span {
@@ -286,31 +305,37 @@ export default {
     .section-heading::after {
       height: 1px;
       flex: 1;
-      background: #d8d1c3;
+      background: #dcd5c8;
       content: "";
     }
 
-    .links { display: grid; gap: 11px; }
+    .links {
+      display: grid;
+      gap: 11px;
+    }
 
     .link-card {
       position: relative;
       display: flex;
-      min-height: 80px;
+      min-height: 82px;
       align-items: center;
       gap: 14px;
-      padding: 14px;
+      padding: 14px 15px;
       overflow: hidden;
-      border: 1px solid #ffffffd9;
-      border-radius: 19px;
-      background: linear-gradient(115deg, #ffffffdf, #ffffffa8);
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 3px 17px 3px 17px;
+      background: linear-gradient(110deg, rgba(255,255,255,.94), rgba(255,254,250,.82));
       color: inherit;
       text-decoration: none;
-      box-shadow: 0 5px 18px #214d3207;
-      backdrop-filter: blur(8px);
-      animation: appear .45s ease both;
+      box-shadow: 0 5px 18px rgba(33,77,50,.035);
+      backdrop-filter: blur(9px);
+      animation: reveal .5s ease both;
       animation-delay: calc(var(--i) * 45ms);
-      transition: transform .2s ease, border-color .2s ease,
-        background .2s ease, box-shadow .2s ease;
+      transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
     }
 
     .link-card::before {
@@ -322,18 +347,20 @@ export default {
       background: var(--green);
       transform: scaleY(0);
       transform-origin: center;
-      transition: transform .2s ease;
+      transition: transform .25s ease;
       content: "";
     }
 
     .link-card:hover {
-      transform: translateY(-2px);
-      border-color: #b7cbb6;
-      background: #fff;
-      box-shadow: 0 12px 28px #214d3210;
+      transform: translateY(-3px);
+      border-color: rgba(47,107,69,.25);
+      background: var(--paper);
+      box-shadow: 0 12px 28px rgba(33,77,50,.085);
     }
 
-    .link-card:hover::before { transform: scaleY(1); }
+    .link-card:hover::before {
+      transform: scaleY(1);
+    }
 
     .link-card:focus-visible {
       outline: 2px solid var(--green);
@@ -346,11 +373,11 @@ export default {
       height: 46px;
       flex: 0 0 46px;
       place-items: center;
-      border: 1px solid #e8e4d9;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #f8f5ee, #e9eee4);
+      border: 1px solid #e8e5dc;
+      border-radius: 3px 13px 3px 13px;
+      background: linear-gradient(145deg, #f8f6ef, #edf1e9);
       color: var(--green);
-      transition: background .2s ease, color .2s ease;
+      transition: .25s ease;
     }
 
     .link-card:hover .link-icon {
@@ -359,7 +386,10 @@ export default {
       color: white;
     }
 
-    .link-copy { min-width: 0; flex: 1; }
+    .link-copy {
+      min-width: 0;
+      flex: 1;
+    }
 
     .link-copy strong {
       display: block;
@@ -373,20 +403,20 @@ export default {
       display: block;
       margin-top: 4px;
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
+      font-size: 10.5px;
+      line-height: 1.55;
     }
 
     .arrow {
       display: grid;
-      width: 28px;
-      height: 28px;
-      flex: 0 0 28px;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
       place-items: center;
       border: 1px solid #eae5da;
       border-radius: 50%;
-      color: #9b8a72;
-      transition: transform .2s ease, color .2s ease, border-color .2s ease;
+      color: #998a73;
+      transition: transform .25s ease, color .25s ease, border-color .25s ease;
     }
 
     .link-card:hover .arrow {
@@ -395,13 +425,15 @@ export default {
       color: var(--green);
     }
 
+    /* FOOTER */
+
     .footer {
-      padding-top: 34px;
+      padding-top: 38px;
       text-align: center;
     }
 
     .footer-line {
-      width: 34px;
+      width: 35px;
       height: 2px;
       margin: 0 auto 17px;
       border-radius: 3px;
@@ -417,35 +449,70 @@ export default {
     }
 
     .footer-tagline {
-      margin: 8px 0 0;
-      color: #8b887d;
+      margin: 9px 0 0;
+      color: #858276;
       font-size: 10px;
     }
 
     .footer-copy {
-      margin: 18px 0 0;
+      margin: 19px 0 0;
       color: #a19a8e;
       font-size: 9px;
     }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(9px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 380px) {
-      .page { padding-top: 25px; }
-      .profile { padding: 25px 15px; border-radius: 25px; }
-      .link-card { gap: 11px; padding: 12px; }
-      .link-copy strong { font-size: 12px; }
-      .link-copy small { font-size: 10px; }
-      .brand-mark { width: 78px; height: 78px; }
+      .page {
+        width: min(100% - 30px, 480px);
+        padding-top: 28px;
+      }
+
+      .profile {
+        padding: 29px 17px 26px;
+      }
+
+      .brand-mark {
+        width: 78px;
+        height: 78px;
+      }
+
+      .link-card {
+        gap: 11px;
+        padding: 12px;
+      }
+
+      .link-copy strong {
+        font-size: 12px;
+      }
+
+      .link-copy small {
+        font-size: 10px;
+      }
+    }
+
+    @media (hover: none) {
+      .link-card:hover {
+        transform: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -469,7 +536,7 @@ export default {
       <p class="tagline">BERAKAR DI TANAH PASUNDAN.</p>
       <p class="intro">
         Satu tempat untuk menemukan karya, layanan,
-        informasi, dan semua kanal resmi Pajara Studio.
+        informasi, dan seluruh kanal resmi Pajara Studio.
       </p>
     </header>
 
