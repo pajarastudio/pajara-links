@@ -20,8 +20,8 @@ const links = [
   },
   {
     icon: "message-circle",
-    title: "Konfirmasi Pesanan & Pembayaran",
-    description: "Konfirmasi melalui WhatsApp",
+    title: "WhatsApp Pajara Studio",
+    description: "informasi pesanan, pembayaran, pembaruan layanan, dan informasi program berbagi desain Pajara Studio.",
     url: "https://wa.me/message/TBAFLG4D554PC1"
   },
   {
