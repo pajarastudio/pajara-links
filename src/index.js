@@ -28,19 +28,19 @@ const links = [
     icon: "instagram",
     title: "Instagram",
     description: "Ikuti karya dan perjalanan Pajara Studio",
-    url: "https://instagram.com/pajarastudio.id?dlrf=eDJ5cXBrdDJ2OHc4"
+    url: "https://instagram.com/pajarastudio.id"
   },
   {
     icon: "camera",
     title: "Instagram Backup",
     description: "Akun Instagram cadangan Pajara Studio",
-    url: "https://instagram.com/pajarastudio.co?rpxt=NmxiYWRqZmh5eGFy"
+    url: "https://instagram.com/pajarastudio.co"
   },
   {
     icon: "tiktok",
     title: "TikTok",
     description: "Temukan konten kreatif Pajara Studio",
-    url: "https://www.tiktok.com/@pajarastudio.id?_r=1&_t=ZS-9AXWd2nMkxo"
+    url: "https://www.tiktok.com/@pajarastudio.id"
   }
 ];
 
@@ -75,6 +75,9 @@ const icons = {
     <path d="M14 3c.6 3.3 2.7 5.2 6 5.5"/>
   `
 };
+
+const SITE_URL = "https://pajara-links.pajarastd.workers.dev/";
+const LOGO_URL = "https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png";
 
 const escapeHTML = (value) =>
   String(value).replace(/[&<>"']/g, (char) => ({
@@ -125,9 +128,74 @@ export default {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ee">
-  <meta name="description" content="Temukan seluruh tautan resmi Pajara Studio. Website, layanan, customer care, informasi, dan media sosial.">
   <meta name="color-scheme" content="light">
-  <title>Pajara Links — Pajara Studio</title>
+
+  <title>Pajara Links — Semua Tautan Resmi Pajara Studio</title>
+
+  <meta
+    name="description"
+    content="Temukan seluruh tautan resmi Pajara Studio. Akses website, layanan desain, customer care, informasi, dan media sosial Pajara Studio."
+  >
+
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${SITE_URL}">
+
+  <link rel="icon" type="image/png" href="${LOGO_URL}">
+  <link rel="apple-touch-icon" href="${LOGO_URL}">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Pajara Studio">
+  <meta property="og:title" content="Pajara Links — Pajara Studio">
+  <meta
+    property="og:description"
+    content="Temukan seluruh tautan resmi Pajara Studio dalam satu tempat."
+  >
+  <meta property="og:url" content="${SITE_URL}">
+  <meta property="og:image" content="${LOGO_URL}">
+  <meta property="og:image:alt" content="Logo Pajara Studio">
+  <meta property="og:image:type" content="image/png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pajara Links — Pajara Studio">
+  <meta
+    name="twitter:description"
+    content="Temukan seluruh tautan resmi Pajara Studio dalam satu tempat."
+  >
+  <meta name="twitter:image" content="${LOGO_URL}">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": SITE_URL + "#organization",
+        "name": "Pajara Studio",
+        "url": "https://pajara-website.pajarastd.workers.dev/",
+        "logo": LOGO_URL,
+        "sameAs": [
+          "https://www.instagram.com/pajarastudio.id/",
+          "https://www.instagram.com/pajarastudio.co/",
+          "https://www.tiktok.com/@pajarastudio.id"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": SITE_URL + "#website",
+        "name": "Pajara Links",
+        "url": SITE_URL,
+        "publisher": {
+          "@id": SITE_URL + "#organization"
+        },
+        "inLanguage": "id-ID"
+      }
+    ]
+  }, null, 2)}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -523,7 +591,7 @@ export default {
     <header class="profile">
       <div class="brand-mark">
         <img
-          src="https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png"
+          src="${LOGO_URL}"
           alt="Logo Pajara Studio"
           width="192"
           height="192"
