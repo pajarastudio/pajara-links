@@ -130,6 +130,8 @@ export default {
   <meta name="theme-color" content="#f7f4ee">
   <meta name="color-scheme" content="light">
 
+  <meta name="google-site-verification" content="bf5igmY7oAVkRVqJ0qISDIzdQidiyKJWV3qoK739u90">
+
   <title>Pajara Links — Semua Tautan Resmi Pajara Studio</title>
 
   <meta
