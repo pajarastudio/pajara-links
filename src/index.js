@@ -21,7 +21,7 @@ const links = [
   {
     icon: "message-circle",
     title: "WhatsApp Pajara Studio",
-    description: "Informasi resmi Pajara Studio dan program berbagi karya untuk UMKM.",
+    description: "Informasi resmi Pajara Studio.",
     url: "https://wa.me/message/TBAFLG4D554PC1"
   },
   {
