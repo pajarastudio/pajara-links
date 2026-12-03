@@ -100,7 +100,51 @@ function iconSVG(name) {
 }
 
 export default {
-  async fetch() {
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    // Sitemap XML
+    if (url.pathname === "/sitemap.xml") {
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}</loc>
+  </url>
+</urlset>`;
+
+      return new Response(sitemap, {
+        headers: {
+          "Content-Type": "application/xml; charset=UTF-8",
+          "Cache-Control": "public, max-age=3600"
+        }
+      });
+    }
+
+    // Robots.txt
+    if (url.pathname === "/robots.txt") {
+      const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}sitemap.xml`;
+
+      return new Response(robots, {
+        headers: {
+          "Content-Type": "text/plain; charset=UTF-8",
+          "Cache-Control": "public, max-age=3600"
+        }
+      });
+    }
+
+    // Halaman tidak ditemukan
+    if (url.pathname !== "/") {
+      return new Response("Not Found", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=UTF-8"
+        }
+      });
+    }
+
     const cards = links.map((link, index) => `
       <a class="link-card"
         href="${escapeHTML(link.url)}"
