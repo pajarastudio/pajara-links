@@ -19,6 +19,12 @@ const links = [
     url: "https://pajara-news.pajarastd.workers.dev"
   },
   {
+    icon: "bot",
+    title: "PAJARA AI",
+    description: "Customer Care AI 24 jam Pajara Studio",
+    url: "https://pajara-ai-seo.pajarastd.workers.dev/"
+  },
+  {
     icon: "message-circle",
     title: "WhatsApp Pajara Studio",
     description: "Informasi resmi Pajara Studio.",
@@ -56,6 +62,13 @@ const icons = {
   newspaper: `
     <path d="M4 5h14v15H5a2 2 0 0 1-2-2V7a2 2 0 0 1 1-2Z"/>
     <path d="M18 9h3v9a2 2 0 0 1-2 2h-1M7 9h8M7 13h3M7 16h8"/>
+  `,
+  bot: `
+    <path d="M12 8V4"/>
+    <circle cx="12" cy="3" r="1"/>
+    <rect x="4" y="8" width="16" height="12" rx="3"/>
+    <path d="M9 13h.01M15 13h.01M9 17h6"/>
+    <path d="M2 13v2M22 13v2"/>
   `,
   "message-circle": `
     <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5Z"/>
